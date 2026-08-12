@@ -236,10 +236,10 @@ document.addEventListener('DOMContentLoaded', () => {
         let tl = gsap.timeline({
             scrollTrigger: {
                 trigger: '.gsap-journey-wrapper',
-                pin: false, 
+                pin: true, 
                 scrub: 1,
-                start: 'top top',
-                end: 'bottom bottom',
+                start: 'center center',
+                end: '+=2000',
                 onUpdate: self => {
                     let progress = self.progress;
                     let activeIndex = Math.min(stages.length - 1, Math.floor(progress * stages.length));

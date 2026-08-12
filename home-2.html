@@ -1,42 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bicycle Repair & Maintenance Shop | Tuned to Perfection</title>
     <meta name="description" content="Premium bicycle service. Your bicycle, tuned to perfection by expert mechanics.">
-    
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        .split-hero { min-height: 100vh; padding-top: 80px; display: flex; }
-        .health-check-map { position: relative; max-width: 900px; margin: 0 auto; }
-        .hotspot { position: absolute; width: 30px; height: 30px; background: var(--color-accent); border-radius: 50%; border: 4px solid white; cursor: pointer; animation: pulse 2s infinite; box-shadow: 0 0 10px rgba(249,115,22,0.5); z-index: 5; transition: all 0.3s; }
-        .hotspot:hover { transform: scale(1.3); z-index: 15; background: white; border-color: var(--color-accent); animation: none; box-shadow: 0 0 20px rgba(249,115,22,0.8); }
-        .hotspot-panel { position: absolute; top: -150px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0; visibility: hidden; background: rgba(30, 41, 59, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); padding: 1.25rem; border-radius: 12px; width: 260px; color: white; text-align: left; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 20px 40px rgba(0,0,0,0.3); z-index: 10; pointer-events: none; }
-        .hotspot:hover .hotspot-panel { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); pointer-events: auto; }
-        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(249,115,22, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(249,115,22, 0); } 100% { box-shadow: 0 0 0 0 rgba(249,115,22, 0); } }
-        .sticky-journey { position: sticky; top: 100px; }
-        .comparison-table th, .comparison-table td { padding: 1rem; vertical-align: middle; }
+        .split-hero {
+            min-height: 100vh;
+            padding-top: 80px;
+            display: flex;
+        }
+
+        .health-check-map {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hotspot {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            border: 4px solid white;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 10px rgba(249, 115, 22, 0.5);
+            z-index: 5;
+            transition: all 0.3s;
+        }
+
+        .hotspot:hover {
+            transform: scale(1.3);
+            z-index: 15;
+            background: white;
+            border-color: var(--color-accent);
+            animation: none;
+            box-shadow: 0 0 20px rgba(249, 115, 22, 0.8);
+        }
+
+        .hotspot-panel {
+            position: absolute;
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            opacity: 0;
+            visibility: hidden;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.25rem;
+            border-radius: 12px;
+            width: 260px;
+            color: white;
+            text-align: left;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .hotspot:hover .hotspot-panel {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(249, 115, 22, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(249, 115, 22, 0);
+            }
+        }
+
+        .sticky-journey {
+            position: sticky;
+            top: 100px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            vertical-align: middle;
+        }
+
         @media (max-width: 768px) {
-            .hotspot-panel { width: 220px; }
+            .hotspot-panel {
+                width: 220px;
+            }
+
             .hotspot[style*="left: 80%"] .hotspot-panel,
             .hotspot[style*="left: 78%"] .hotspot-panel {
                 left: auto;
                 right: -20px;
                 transform: translateY(20px);
             }
+
             .hotspot[style*="left: 80%"]:hover .hotspot-panel,
             .hotspot[style*="left: 78%"]:hover .hotspot-panel {
                 transform: translateY(0);
             }
+
             .hotspot[style*="left: 20%"] .hotspot-panel,
             .hotspot[style*="left: 25%"] .hotspot-panel {
                 left: -20px;
                 transform: translateY(20px);
             }
+
             .hotspot[style*="left: 20%"]:hover .hotspot-panel,
             .hotspot[style*="left: 25%"]:hover .hotspot-panel {
                 transform: translateY(0);
@@ -44,6 +130,7 @@
         }
     </style>
 </head>
+
 <body>
     <div id="page-loader">
         <div class="wheel-spinner"></div>
@@ -67,7 +154,9 @@
                     <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Services</a>
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item" href="services.html">All Services</a></li>
-                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
                         <li><a class="dropdown-item" href="puncture-repair.html">Puncture Repair</a></li>
                         <li><a class="dropdown-item" href="brake-tuning.html">Brake Tuning</a></li>
                         <li><a class="dropdown-item" href="gear-adjustment.html">Gear Adjustment</a></li>
@@ -79,12 +168,14 @@
                 <a href="repair-details.html" class="nav-link">Repair Details</a>
                 <a href="pricing.html" class="nav-link">Pricing</a>
                 <a href="contact.html" class="nav-link">Contact</a>
-                
+
                 <div class="vr bg-dark opacity-25 mx-3" style="width: 1px; min-height: 24px;"></div>
-                
+
                 <div class="d-flex align-items-center gap-3">
-                    <a href="#" class="nav-link p-0 no-underline theme-rtl-btn theme-toggle-btn"><i data-lucide="moon"></i></a>
-                    <a href="#" class="nav-link p-0 no-underline theme-rtl-btn rtl-toggle-btn"><i data-lucide="arrow-left-right"></i></a>
+                    <a href="#" class="nav-link p-0 no-underline theme-rtl-btn theme-toggle-btn"><i
+                            data-lucide="moon"></i></a>
+                    <a href="#" class="nav-link p-0 no-underline theme-rtl-btn rtl-toggle-btn"><i
+                            data-lucide="arrow-left-right"></i></a>
                     <a href="login.html" class="btn-login ms-2">Login</a>
                     <a href="booking.html" class="btn-premium btn-sm" style="padding: 8px 16px;">Book a Repair</a>
                 </div>
@@ -99,7 +190,8 @@
         <div class="d-flex flex-column gap-3 mt-4">
             <div class="dropdown w-100 text-center">
                 <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Home</a>
-                <ul class="dropdown-menu w-100 text-center border-0 bg-transparent shadow-none" style="position: relative !important; float: none; transform: none !important; padding: 0;">
+                <ul class="dropdown-menu w-100 text-center border-0 bg-transparent shadow-none"
+                    style="position: relative !important; float: none; transform: none !important; padding: 0;">
                     <li><a class="dropdown-item" href="index.html">Home 1</a></li>
                     <li><a class="dropdown-item" href="home-2.html">Home 2</a></li>
                 </ul>
@@ -107,7 +199,8 @@
             <a href="about.html" class="nav-link">About</a>
             <div class="dropdown w-100 text-center">
                 <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Services</a>
-                <ul class="dropdown-menu w-100 text-center border-0 bg-transparent shadow-none" style="position: relative !important; float: none; transform: none !important; padding: 0;">
+                <ul class="dropdown-menu w-100 text-center border-0 bg-transparent shadow-none"
+                    style="position: relative !important; float: none; transform: none !important; padding: 0;">
                     <li><a class="dropdown-item" href="services.html">All Services</a></li>
                     <li><a class="dropdown-item" href="puncture-repair.html">Puncture Repair</a></li>
                     <li><a class="dropdown-item" href="brake-tuning.html">Brake Tuning</a></li>
@@ -120,11 +213,13 @@
             <a href="repair-details.html" class="nav-link">Repair Details</a>
             <a href="pricing.html" class="nav-link">Pricing</a>
             <a href="contact.html" class="nav-link">Contact</a>
-            
+
             <div class="mt-4 pt-4 border-top border-dark-subtle">
                 <div class="d-flex gap-3 mb-4">
-                    <a href="#" class="nav-link p-0 no-underline theme-rtl-btn theme-toggle-btn"><i data-lucide="moon"></i></a>
-                    <a href="#" class="nav-link p-0 no-underline theme-rtl-btn rtl-toggle-btn"><i data-lucide="arrow-left-right"></i></a>
+                    <a href="#" class="nav-link p-0 no-underline theme-rtl-btn theme-toggle-btn"><i
+                            data-lucide="moon"></i></a>
+                    <a href="#" class="nav-link p-0 no-underline theme-rtl-btn rtl-toggle-btn"><i
+                            data-lucide="arrow-left-right"></i></a>
                 </div>
                 <a href="login.html" class="btn-login w-100 mb-3">Login</a>
                 <a href="booking.html" class="btn-premium w-100 text-center">Book a Repair</a>
@@ -134,20 +229,26 @@
     </div>
 
     <!-- Full Screen Hero -->
-    <section class="hero-section overflow-hidden position-relative d-flex align-items-center justify-content-center" style="min-height: 100vh; background: url('assets/images/home%202-hero.png') center/cover no-repeat; padding-top: 80px;">
+    <section class="hero-section overflow-hidden position-relative d-flex align-items-center justify-content-center"
+        style="min-height: 100vh; background: url('assets/images/home%202-hero.png') center/cover no-repeat; padding-top: 80px;">
         <!-- Dark overlay -->
-        <div class="position-absolute w-100 h-100" style="top: 0; left: 0; background: rgba(17, 24, 39, 0.75); z-index: 0;"></div>
-        
+        <div class="position-absolute w-100 h-100"
+            style="top: 0; left: 0; background: rgba(17, 24, 39, 0.75); z-index: 0;"></div>
+
         <div class="container position-relative z-1 text-center text-white">
             <div class="fade-up w-100 mx-auto" style="max-width: 800px;">
-                <h1 class="display-3 fw-bold mb-4 text-white">Your Bicycle.<br><span class="text-accent">Tuned to Perfection.</span></h1>
-                <p class="lead mb-5 text-white-50 mx-auto" style="max-width: 600px;">Advanced diagnostics, precision engineering, and professional maintenance for peak cycling performance.</p>
-                <div class="d-flex gap-3 justify-content-center flex-wrap">
-                    <a href="#health-check" class="btn-premium">Start Diagnostics</a>
-                    <a href="pricing.html" class="btn-outline-premium text-white border-white" style="color: #fff !important;">View Pricing</a>
+                <h1 class="display-3 fw-bold mb-4 text-white">Your Bicycle.<br><span class="text-accent">Tuned to
+                        Perfection.</span></h1>
+                <p class="lead mb-5 text-white-50 mx-auto" style="max-width: 600px;">Advanced diagnostics, precision
+                    engineering, and professional maintenance for peak cycling performance.</p>
+                <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                    <a href="#health-check" class="btn-premium text-center">Start Diagnostics</a>
+                    <a href="pricing.html" class="btn-outline-premium text-white text-center"
+                        style="border-color: #fff !important; color: #fff !important;">View Pricing</a>
                 </div>
-                
-                <div class="mt-5 pt-5 border-top border-secondary d-none d-lg-flex justify-content-between text-white-50 mx-auto" style="max-width: 600px;">
+
+                <div class="mt-5 pt-5 border-top border-secondary d-none d-lg-flex justify-content-between text-white-50 mx-auto"
+                    style="max-width: 600px;">
                     <div class="text-center">
                         <span class="d-block mono">TOLERANCE</span>
                         <strong class="text-white">0.01mm</strong>
@@ -170,15 +271,17 @@
         <div class="container fade-up">
             <h2 class="mb-3">Interactive Digital Bike Lab</h2>
             <p class="mb-5">Select a component to view diagnostic status and recommended services.</p>
-            
+
             <div class="health-check-map position-relative">
-                <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Bicycle Diagram" class="img-fluid rounded-4 shadow-sm opacity-75">
-                
+                <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                    alt="Bicycle Diagram" class="img-fluid rounded-4 shadow-sm opacity-75">
+
                 <!-- Hotspots -->
                 <div class="hotspot" style="top: 35%; left: 80%;">
                     <div class="hotspot-panel">
                         <h6 class="text-accent fw-bold mb-1">Brake System</h6>
-                        <div class="small text-white-50 mb-2 border-bottom border-secondary pb-2">Spec: Hydraulic Disc 160mm</div>
+                        <div class="small text-white-50 mb-2 border-bottom border-secondary pb-2">Spec: Hydraulic Disc
+                            160mm</div>
                         <p class="small mb-3">Checking pad wear and rotor truing. Optimal stopping power required.</p>
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <span class="badge bg-secondary">Brake Tuning</span>
@@ -190,7 +293,8 @@
                 <div class="hotspot" style="top: 55%; left: 65%;">
                     <div class="hotspot-panel">
                         <h6 class="text-accent fw-bold mb-1">Drivetrain</h6>
-                        <div class="small text-white-50 mb-2 border-bottom border-secondary pb-2">Spec: 12-Speed Electronic</div>
+                        <div class="small text-white-50 mb-2 border-bottom border-secondary pb-2">Spec: 12-Speed
+                            Electronic</div>
                         <p class="small mb-3">Complete deep clean and lubrication of derailleurs and pulleys.</p>
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <span class="badge bg-secondary">Full Overhaul</span>
@@ -202,7 +306,8 @@
                 <div class="hotspot" style="top: 45%; left: 20%;">
                     <div class="hotspot-panel">
                         <h6 class="text-accent fw-bold mb-1">Wheel Set</h6>
-                        <div class="small text-white-50 mb-2 border-bottom border-secondary pb-2">Spec: 50mm Carbon Aero</div>
+                        <div class="small text-white-50 mb-2 border-bottom border-secondary pb-2">Spec: 50mm Carbon Aero
+                        </div>
                         <p class="small mb-3">Spoke tension balancing and hub bearing inspection.</p>
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <span class="badge bg-secondary">Wheel Alignment</span>
@@ -214,7 +319,8 @@
                 <div class="hotspot" style="top: 70%; left: 25%;">
                     <div class="hotspot-panel" style="top: -170px;">
                         <h6 class="text-accent fw-bold mb-1">Tires</h6>
-                        <div class="small text-white-50 mb-2 border-bottom border-secondary pb-2">Spec: 700x28c Tubeless</div>
+                        <div class="small text-white-50 mb-2 border-bottom border-secondary pb-2">Spec: 700x28c Tubeless
+                        </div>
                         <p class="small mb-3">Tread inspection and tubeless sealant replenishment.</p>
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <span class="badge bg-secondary">Puncture Repair</span>
@@ -226,7 +332,8 @@
                 <div class="hotspot" style="top: 65%; left: 55%;">
                     <div class="hotspot-panel" style="top: -170px;">
                         <h6 class="text-accent fw-bold mb-1">Chain</h6>
-                        <div class="small text-white-50 mb-2 border-bottom border-secondary pb-2">Spec: Hollowpin 12s</div>
+                        <div class="small text-white-50 mb-2 border-bottom border-secondary pb-2">Spec: Hollowpin 12s
+                        </div>
                         <p class="small mb-3">Measuring chain stretch and applying ceramic lubrication.</p>
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <span class="badge bg-secondary">Chain Service</span>
@@ -238,7 +345,8 @@
                 <div class="hotspot" style="top: 55%; left: 78%;">
                     <div class="hotspot-panel">
                         <h6 class="text-accent fw-bold mb-1">Gears</h6>
-                        <div class="small text-white-50 mb-2 border-bottom border-secondary pb-2">Spec: 10-33T Cassette</div>
+                        <div class="small text-white-50 mb-2 border-bottom border-secondary pb-2">Spec: 10-33T Cassette
+                        </div>
                         <p class="small mb-3">Indexing gears and setting limit screws for crisp shifting.</p>
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <span class="badge bg-secondary">Gear Adjustment</span>
@@ -255,12 +363,56 @@
         <div class="container">
             <h2 class="text-center mb-5 fade-up">Comprehensive Care</h2>
             <div class="row g-4">
-                <div class="col-md-6 col-lg-4 fade-up"><div class="premium-card text-center"><img src="assets/images/Brake%20Systems.png" alt="Brake Systems"><i data-lucide="disc" class="text-accent mb-3 mx-auto" size="48"></i><h4>Brake Systems</h4><p class="small text-muted mb-0">Hydraulic & mechanical brake bleeding, pad replacement and rotor truing.</p></div></div>
-                <div class="col-md-6 col-lg-4 fade-up" style="transition-delay:0.1s"><div class="premium-card text-center"><img src="assets/images/Drivetrain.png" alt="Drivetrain"><i data-lucide="settings" class="text-accent mb-3 mx-auto" size="48"></i><h4>Drivetrain</h4><p class="small text-muted mb-0">Precision gear indexing, chain replacement, and ultrasonic cassette cleaning.</p></div></div>
-                <div class="col-md-6 col-lg-4 fade-up" style="transition-delay:0.2s"><div class="premium-card text-center"><img src="assets/images/Wheels%20&%20Tires.png" alt="Wheels & Tires"><i data-lucide="circle-dot" class="text-accent mb-3 mx-auto" size="48"></i><h4>Wheels & Tires</h4><p class="small text-muted mb-0">Tubeless setup, spoke tensioning, and precision wheel building.</p></div></div>
-                <div class="col-md-6 col-lg-4 fade-up"><div class="premium-card text-center"><img src="assets/images/Suspension.png" alt="Suspension"><i data-lucide="activity" class="text-accent mb-3 mx-auto" size="48"></i><h4>Suspension</h4><p class="small text-muted mb-0">Fork and shock servicing, seal replacement, and pressure calibration.</p></div></div>
-                <div class="col-md-6 col-lg-4 fade-up" style="transition-delay:0.1s"><div class="premium-card text-center"><img src="assets/images/Safety%20Checks.png" alt="Safety Checks"><i data-lucide="shield" class="text-accent mb-3 mx-auto" size="48"></i><h4>Safety Checks</h4><p class="small text-muted mb-0">Multi-point inspection ensuring your bike meets race-day standards.</p></div></div>
-                <div class="col-md-6 col-lg-4 fade-up" style="transition-delay:0.2s"><div class="premium-card text-center"><img src="assets/images/E-Bike%20Diagnostics.png" alt="E-Bike Diagnostics"><i data-lucide="zap" class="text-accent mb-3 mx-auto" size="48"></i><h4>E-Bike Diagnostics</h4><p class="small text-muted mb-0">Firmware updates, battery health checks, and motor diagnostics.</p></div></div>
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="premium-card text-center"><img src="assets/images/Brake%20Systems.png"
+                            alt="Brake Systems"><i data-lucide="disc" class="text-accent mb-3 mx-auto" size="48"></i>
+                        <h4>Brake Systems</h4>
+                        <p class="small text-muted mb-0">Hydraulic & mechanical brake bleeding, pad replacement and
+                            rotor truing.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-up" style="transition-delay:0.1s">
+                    <div class="premium-card text-center"><img src="assets/images/Drivetrain.png" alt="Drivetrain"><i
+                            data-lucide="settings" class="text-accent mb-3 mx-auto" size="48"></i>
+                        <h4>Drivetrain</h4>
+                        <p class="small text-muted mb-0">Precision gear indexing, chain replacement, and ultrasonic
+                            cassette cleaning.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-up" style="transition-delay:0.2s">
+                    <div class="premium-card text-center"><img src="assets/images/Wheels%20&%20Tires.png"
+                            alt="Wheels & Tires"><i data-lucide="circle-dot" class="text-accent mb-3 mx-auto"
+                            size="48"></i>
+                        <h4>Wheels & Tires</h4>
+                        <p class="small text-muted mb-0">Tubeless setup, spoke tensioning, and precision wheel building.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-up">
+                    <div class="premium-card text-center"><img src="assets/images/Suspension.png" alt="Suspension"><i
+                            data-lucide="activity" class="text-accent mb-3 mx-auto" size="48"></i>
+                        <h4>Suspension</h4>
+                        <p class="small text-muted mb-0">Fork and shock servicing, seal replacement, and pressure
+                            calibration.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-up" style="transition-delay:0.1s">
+                    <div class="premium-card text-center"><img src="assets/images/Safety%20Checks.png"
+                            alt="Safety Checks"><i data-lucide="shield" class="text-accent mb-3 mx-auto" size="48"></i>
+                        <h4>Safety Checks</h4>
+                        <p class="small text-muted mb-0">Multi-point inspection ensuring your bike meets race-day
+                            standards.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 fade-up" style="transition-delay:0.2s">
+                    <div class="premium-card text-center"><img src="assets/images/E-Bike%20Diagnostics.png"
+                            alt="E-Bike Diagnostics"><i data-lucide="zap" class="text-accent mb-3 mx-auto"
+                            size="48"></i>
+                        <h4>E-Bike Diagnostics</h4>
+                        <p class="small text-muted mb-0">Firmware updates, battery health checks, and motor diagnostics.
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -269,59 +421,98 @@
     <section class="section-padding bg-primary text-white">
         <div class="container">
             <div class="row g-4 text-center">
-                <div class="col-6 col-lg-3 fade-up"><h2 class="display-4 fw-bold text-accent">5,000+</h2><p class="mono small">REPAIRS COMPLETED</p></div>
-                <div class="col-6 col-lg-3 fade-up" style="transition-delay:0.1s"><h2 class="display-4 fw-bold text-accent">99.8%</h2><p class="mono small">DIAGNOSTIC ACCURACY</p></div>
-                <div class="col-6 col-lg-3 fade-up" style="transition-delay:0.2s"><h2 class="display-4 fw-bold text-accent">24h</h2><p class="mono small">AVERAGE TURNAROUND</p></div>
-                <div class="col-6 col-lg-3 fade-up" style="transition-delay:0.3s"><h2 class="display-4 fw-bold text-accent">4</h2><p class="mono small">MASTER TECHNICIANS</p></div>
+                <div class="col-6 col-lg-3 fade-up">
+                    <h2 class="display-4 fw-bold text-accent">5,000+</h2>
+                    <p class="mono small">REPAIRS COMPLETED</p>
+                </div>
+                <div class="col-6 col-lg-3 fade-up" style="transition-delay:0.1s">
+                    <h2 class="display-4 fw-bold text-accent">99.8%</h2>
+                    <p class="mono small">DIAGNOSTIC ACCURACY</p>
+                </div>
+                <div class="col-6 col-lg-3 fade-up" style="transition-delay:0.2s">
+                    <h2 class="display-4 fw-bold text-accent">24h</h2>
+                    <p class="mono small">AVERAGE TURNAROUND</p>
+                </div>
+                <div class="col-6 col-lg-3 fade-up" style="transition-delay:0.3s">
+                    <h2 class="display-4 fw-bold text-accent">4+</h2>
+                    <p class="mono small">MASTER TECHNICIANS</p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- From Worn to Ride-Ready GSAP ScrollTrigger -->
     <section class="gsap-journey-wrapper bg-dark text-white" id="worn-to-ride-ready">
-        <div class="gsap-journey-sticky">
-            <div class="container fade-up pt-5 text-center position-relative z-3 mt-5">
+        <div class="gsap-journey-sticky py-5 d-flex flex-column align-items-center">
+            <div class="container fade-up text-center position-relative z-3 mb-4">
                 <h2>From Worn to Ride-Ready</h2>
-                <p class="text-white-50">Watch your bicycle transform through our meticulous 8-stage repair protocol.</p>
+                <p class="text-white-50 mb-0">Watch your bicycle transform through our meticulous 8-stage repair protocol.
+                </p>
             </div>
-            
-            <div class="gsap-journey-container d-flex align-items-center">
-                <div class="gsap-bike-wrapper">
-                    <img src="assets/images/blueprint_bicycle.png" alt="Bicycle" style="max-height: 200px; mix-blend-mode: screen; opacity: 0.9; filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.5));">
-                </div>
-                
+
+            <div class="gsap-bike-wrapper position-relative z-3 mb-3">
+                <img src="assets/images/blueprint_bicycle.png" alt="Bicycle"
+                    style="max-height: 200px; mix-blend-mode: screen; opacity: 0.9; filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.5));">
+            </div>
+
+            <div class="gsap-journey-container w-100 position-relative">
+
                 <div class="gsap-stages d-flex">
                     <div class="gsap-stage text-center">
-                        <div class="stage-icon"><h3 class="text-white mb-0">01</h3></div>
-                        <h4>Arrival</h4><p class="small text-white-50">Initial log and check.</p>
+                        <div class="stage-icon">
+                            <h3 class="text-white mb-0">01</h3>
+                        </div>
+                        <h4>Arrival</h4>
+                        <p class="small text-white-50">Initial log and check.</p>
                     </div>
                     <div class="gsap-stage text-center">
-                        <div class="stage-icon"><h3 class="text-white mb-0">02</h3></div>
-                        <h4>Inspection</h4><p class="small text-white-50">50-point check.</p>
+                        <div class="stage-icon">
+                            <h3 class="text-white mb-0">02</h3>
+                        </div>
+                        <h4>Inspection</h4>
+                        <p class="small text-white-50">50-point check.</p>
                     </div>
                     <div class="gsap-stage text-center">
-                        <div class="stage-icon"><h3 class="text-white mb-0">03</h3></div>
-                        <h4>Diagnosis</h4><p class="small text-white-50">Digital reporting.</p>
+                        <div class="stage-icon">
+                            <h3 class="text-white mb-0">03</h3>
+                        </div>
+                        <h4>Diagnosis</h4>
+                        <p class="small text-white-50">Digital reporting.</p>
                     </div>
                     <div class="gsap-stage text-center">
-                        <div class="stage-icon"><h3 class="text-white mb-0">04</h3></div>
-                        <h4>Repair</h4><p class="small text-white-50">Precision fix.</p>
+                        <div class="stage-icon">
+                            <h3 class="text-white mb-0">04</h3>
+                        </div>
+                        <h4>Repair</h4>
+                        <p class="small text-white-50">Precision fix.</p>
                     </div>
                     <div class="gsap-stage text-center">
-                        <div class="stage-icon"><h3 class="text-white mb-0">05</h3></div>
-                        <h4>Tuning</h4><p class="small text-white-50">Alignment.</p>
+                        <div class="stage-icon">
+                            <h3 class="text-white mb-0">05</h3>
+                        </div>
+                        <h4>Tuning</h4>
+                        <p class="small text-white-50">Alignment.</p>
                     </div>
                     <div class="gsap-stage text-center">
-                        <div class="stage-icon"><h3 class="text-white mb-0">06</h3></div>
-                        <h4>Safety</h4><p class="small text-white-50">Torque testing.</p>
+                        <div class="stage-icon">
+                            <h3 class="text-white mb-0">06</h3>
+                        </div>
+                        <h4>Safety</h4>
+                        <p class="small text-white-50">Torque testing.</p>
                     </div>
                     <div class="gsap-stage text-center">
-                        <div class="stage-icon"><h3 class="text-white mb-0">07</h3></div>
-                        <h4>Polish</h4><p class="small text-white-50">Frame detailing.</p>
+                        <div class="stage-icon">
+                            <h3 class="text-white mb-0">07</h3>
+                        </div>
+                        <h4>Polish</h4>
+                        <p class="small text-white-50">Frame detailing.</p>
                     </div>
                     <div class="gsap-stage text-center">
-                        <div class="stage-icon"><h3 class="text-white mb-0">08</h3></div>
-                        <h4>Ready</h4><p class="small text-white-50">Handover.</p>
+                        <div class="stage-icon">
+                            <h3 class="text-white mb-0">08</h3>
+                        </div>
+                        <h4>Ready</h4>
+                        <p class="small text-white-50">Handover.</p>
                     </div>
                 </div>
             </div>
@@ -335,10 +526,50 @@
         <div class="container fade-up">
             <h2 class="text-center mb-5">Master Technicians</h2>
             <div class="row g-4">
-                <div class="col-md-6 col-lg-3"><div class="premium-card p-0 overflow-hidden d-flex flex-column h-100"><img src="assets/images/Marcus.png" alt="Marcus V." class="w-100" style="height: 250px; object-fit: cover; margin: 0; padding: 0; display: block; border-radius: 0;"><div class="p-3 flex-grow-1 text-center"><h5>Marcus V.</h5><p class="small text-accent mb-1">Lead Mechanic</p><small class="text-muted d-block mono">15 Yrs Exp.</small></div></div></div>
-                <div class="col-md-6 col-lg-3"><div class="premium-card p-0 overflow-hidden d-flex flex-column h-100"><img src="assets/images/Elena.png" alt="Elena S." class="w-100" style="height: 250px; object-fit: cover; margin: 0; padding: 0; display: block; border-radius: 0;"><div class="p-3 flex-grow-1 text-center"><h5>Elena S.</h5><p class="small text-accent mb-1">Suspension Specialist</p><small class="text-muted d-block mono">8 Yrs Exp.</small></div></div></div>
-                <div class="col-md-6 col-lg-3"><div class="premium-card p-0 overflow-hidden d-flex flex-column h-100"><img src="assets/images/Tom.png" alt="Tom R." class="w-100" style="height: 250px; object-fit: cover; margin: 0; padding: 0; display: block; border-radius: 0;"><div class="p-3 flex-grow-1 text-center"><h5>Tom R.</h5><p class="small text-accent mb-1">Wheel Builder</p><small class="text-muted d-block mono">12 Yrs Exp.</small></div></div></div>
-                <div class="col-md-6 col-lg-3"><div class="premium-card p-0 overflow-hidden d-flex flex-column h-100"><img src="assets/images/Sarah.png" alt="Sarah K." class="w-100" style="height: 250px; object-fit: cover; margin: 0; padding: 0; display: block; border-radius: 0;"><div class="p-3 flex-grow-1 text-center"><h5>Sarah K.</h5><p class="small text-accent mb-1">E-Bike Technician</p><small class="text-muted d-block mono">5 Yrs Exp.</small></div></div></div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="premium-card p-0 overflow-hidden d-flex flex-column h-100"><img
+                            src="assets/images/Marcus.png" alt="Marcus V." class="w-100"
+                            style="height: 250px; object-fit: cover; margin: 0; padding: 0; display: block; border-radius: 0;">
+                        <div class="p-3 flex-grow-1 text-center">
+                            <h5>Marcus V.</h5>
+                            <p class="small text-accent mb-1">Lead Mechanic</p><small class="text-muted d-block mono">15
+                                Yrs Exp.</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="premium-card p-0 overflow-hidden d-flex flex-column h-100"><img
+                            src="assets/images/Elena.png" alt="Elena S." class="w-100"
+                            style="height: 250px; object-fit: cover; margin: 0; padding: 0; display: block; border-radius: 0;">
+                        <div class="p-3 flex-grow-1 text-center">
+                            <h5>Elena S.</h5>
+                            <p class="small text-accent mb-1">Suspension Specialist</p><small
+                                class="text-muted d-block mono">8 Yrs Exp.</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="premium-card p-0 overflow-hidden d-flex flex-column h-100"><img
+                            src="assets/images/Tom.png" alt="Tom R." class="w-100"
+                            style="height: 250px; object-fit: cover; margin: 0; padding: 0; display: block; border-radius: 0;">
+                        <div class="p-3 flex-grow-1 text-center">
+                            <h5>Tom R.</h5>
+                            <p class="small text-accent mb-1">Wheel Builder</p><small class="text-muted d-block mono">12
+                                Yrs Exp.</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="premium-card p-0 overflow-hidden d-flex flex-column h-100"><img
+                            src="assets/images/Sarah.png" alt="Sarah K." class="w-100"
+                            style="height: 250px; object-fit: cover; margin: 0; padding: 0; display: block; border-radius: 0;">
+                        <div class="p-3 flex-grow-1 text-center">
+                            <h5>Sarah K.</h5>
+                            <p class="small text-accent mb-1">E-Bike Technician</p><small
+                                class="text-muted d-block mono">5 Yrs Exp.</small>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -348,12 +579,66 @@
         <div class="container fade-up">
             <h2 class="text-center mb-5">Rider Satisfaction</h2>
             <div class="row g-4">
-                <div class="col-md-6 col-lg-4"><div class="premium-card p-4 text-center"><div class="text-accent mb-2"><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i></div><p class="small">"Unmatched precision. My gears have never shifted smoother."</p><h6 class="mb-0 mt-3">- James C.</h6></div></div>
-                <div class="col-md-6 col-lg-4"><div class="premium-card p-4 text-center"><div class="text-accent mb-2"><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i></div><p class="small">"The digital health check gave me huge confidence. Top tier service."</p><h6 class="mb-0 mt-3">- Lisa M.</h6></div></div>
-                <div class="col-md-6 col-lg-4"><div class="premium-card p-4 text-center"><div class="text-accent mb-2"><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i></div><p class="small">"Fast turnaround for my big race. Highly professional."</p><h6 class="mb-0 mt-3">- Robert W.</h6></div></div>
-                <div class="col-md-6 col-lg-4"><div class="premium-card p-4 text-center"><div class="text-accent mb-2"><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i></div><p class="small">"They fixed a suspension issue three other shops couldn't."</p><h6 class="mb-0 mt-3">- Emily T.</h6></div></div>
-                <div class="col-md-6 col-lg-4"><div class="premium-card p-4 text-center"><div class="text-accent mb-2"><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i></div><p class="small">"Clean workshop, transparent pricing, great communication."</p><h6 class="mb-0 mt-3">- Dan P.</h6></div></div>
-                <div class="col-md-6 col-lg-4"><div class="premium-card p-4 text-center"><div class="text-accent mb-2"><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i></div><p class="small">"My go-to place for annual overhauls. Best in the city."</p><h6 class="mb-0 mt-3">- Alan H.</h6></div></div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="premium-card p-4 text-center">
+                        <div class="text-accent mb-2"><i data-lucide="star" size="16" class="fill-current"></i><i
+                                data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16"
+                                class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i
+                                data-lucide="star" size="16" class="fill-current"></i></div>
+                        <p class="small">"Unmatched precision. My gears have never shifted smoother."</p>
+                        <h6 class="mb-0 mt-3">- James C.</h6>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="premium-card p-4 text-center">
+                        <div class="text-accent mb-2"><i data-lucide="star" size="16" class="fill-current"></i><i
+                                data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16"
+                                class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i
+                                data-lucide="star" size="16" class="fill-current"></i></div>
+                        <p class="small">"The digital health check gave me huge confidence. Top tier service."</p>
+                        <h6 class="mb-0 mt-3">- Lisa M.</h6>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="premium-card p-4 text-center">
+                        <div class="text-accent mb-2"><i data-lucide="star" size="16" class="fill-current"></i><i
+                                data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16"
+                                class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i
+                                data-lucide="star" size="16" class="fill-current"></i></div>
+                        <p class="small">"Fast turnaround for my big race. Highly professional."</p>
+                        <h6 class="mb-0 mt-3">- Robert W.</h6>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="premium-card p-4 text-center">
+                        <div class="text-accent mb-2"><i data-lucide="star" size="16" class="fill-current"></i><i
+                                data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16"
+                                class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i
+                                data-lucide="star" size="16" class="fill-current"></i></div>
+                        <p class="small">"They fixed a suspension issue three other shops couldn't."</p>
+                        <h6 class="mb-0 mt-3">- Emily T.</h6>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="premium-card p-4 text-center">
+                        <div class="text-accent mb-2"><i data-lucide="star" size="16" class="fill-current"></i><i
+                                data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16"
+                                class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i
+                                data-lucide="star" size="16" class="fill-current"></i></div>
+                        <p class="small">"Clean workshop, transparent pricing, great communication."</p>
+                        <h6 class="mb-0 mt-3">- Dan P.</h6>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="premium-card p-4 text-center">
+                        <div class="text-accent mb-2"><i data-lucide="star" size="16" class="fill-current"></i><i
+                                data-lucide="star" size="16" class="fill-current"></i><i data-lucide="star" size="16"
+                                class="fill-current"></i><i data-lucide="star" size="16" class="fill-current"></i><i
+                                data-lucide="star" size="16" class="fill-current"></i></div>
+                        <p class="small">"My go-to place for annual overhauls. Best in the city."</p>
+                        <h6 class="mb-0 mt-3">- Alan H.</h6>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -363,14 +648,20 @@
         <div class="container fade-up">
             <div class="row g-4">
                 <div class="col-lg-6">
-                    <div class="premium-card p-5 bg-blueprint text-center rounded-4 h-100 d-flex flex-column justify-content-between align-items-center">
-                        <div class="d-flex align-items-center flex-grow-1"><h2 class="text-white mb-0">Book Your Service</h2></div>
+                    <div
+                        class="premium-card p-5 bg-blueprint text-center rounded-4 h-100 d-flex flex-column justify-content-between align-items-center">
+                        <div class="d-flex align-items-center flex-grow-1">
+                            <h2 class="text-white mb-0">Book Your Service</h2>
+                        </div>
                         <a href="booking.html" class="btn-premium btn-lg mt-4">Schedule Appointment</a>
                     </div>
                 </div>
                 <div class="col-lg-6">
-                    <div class="premium-card p-5 text-center rounded-4 h-100 d-flex flex-column justify-content-between align-items-center" style="background-color: var(--color-bg);">
-                        <div class="d-flex align-items-center flex-grow-1"><h2 class="mb-0">Need immediate assistance?</h2></div>
+                    <div class="premium-card p-5 text-center rounded-4 h-100 d-flex flex-column justify-content-between align-items-center"
+                        style="background-color: var(--color-bg);">
+                        <div class="d-flex align-items-center flex-grow-1">
+                            <h2 class="mb-0">Need immediate assistance?</h2>
+                        </div>
                         <a href="contact.html" class="btn-outline-premium mt-4">Contact the Workshop</a>
                     </div>
                 </div>
@@ -384,19 +675,41 @@
             <div class="row g-4">
                 <div class="col-12 col-md-4 col-lg-3">
                     <a href="index.html" class="navbar-brand mb-4"><i data-lucide="bike"></i> BikeLab</a>
-                    <p class="small pe-md-4">A premium bicycle engineering studio where cycling performance meets modern digital experience.</p>
+                    <p class="small pe-md-4">A premium bicycle engineering studio where cycling performance meets modern
+                        digital experience.</p>
                     <div class="d-flex gap-3 mt-4 justify-content-start align-items-center">
                         <a href="#" aria-label="Instagram" style="color: var(--color-accent);">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
                         </a>
                         <a href="#" aria-label="Facebook" style="color: var(--color-accent);">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
                         </a>
                         <a href="#" aria-label="X" style="color: var(--color-accent);">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 22.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                fill="currentColor">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 22.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
                         </a>
                         <a href="#" aria-label="YouTube" style="color: var(--color-accent);">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z">
+                                </path>
+                                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                            </svg>
                         </a>
                     </div>
                 </div>
@@ -427,7 +740,8 @@
                     </ul>
                 </div>
             </div>
-            <div class="border-top border-secondary mt-5 pt-4 text-center text-md-start d-md-flex justify-content-between align-items-center">
+            <div
+                class="border-top border-secondary mt-5 pt-4 text-center text-md-start d-md-flex justify-content-between align-items-center">
                 <small class="text-muted">&copy; 2026 BikeLab Repair & Maintenance Shop. All rights reserved.</small>
                 <div class="mt-3 mt-md-0 d-flex gap-3 justify-content-center">
                     <small><a href="#" class="text-muted">Privacy Policy</a></small>
@@ -446,7 +760,13 @@
     </script>
     <!-- Scroll to Top Button -->
     <a href="#" id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-arrow-up">
+            <path d="m5 12 7-7 7 7" />
+            <path d="M12 19V5" />
+        </svg>
     </a>
 </body>
+
 </html>

@@ -33,3 +33,12 @@
 [dir="rtl"] .footer-premium ul {
   padding-right: 0;
 }
+
+[dir="rtl"] .accordion-button {
+  text-align: right !important;
+}
+
+[dir="rtl"] .accordion-button::after {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
