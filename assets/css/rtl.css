@@ -1,0 +1,35 @@
+/* RTL Specific Styles */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] .navbar-brand {
+  margin-right: 0;
+  margin-left: auto;
+}
+
+[dir="rtl"] .mobile-menu {
+  right: auto;
+  left: -100%;
+  transition: left 0.4s ease;
+}
+
+[dir="rtl"] .mobile-menu.active {
+  left: 0;
+}
+
+[dir="rtl"] .btn-premium::before {
+  left: auto;
+  right: -100%;
+}
+[dir="rtl"] .btn-premium:hover::before {
+  right: 100%;
+}
+
+[dir="rtl"] .mobile-menu-close {
+  align-self: flex-start;
+}
+
+[dir="rtl"] .footer-premium ul {
+  padding-right: 0;
+}

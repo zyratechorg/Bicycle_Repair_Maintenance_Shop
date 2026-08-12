@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bicycle Repair & Maintenance Shop | About</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="page-loader">
+        <div class="wheel-spinner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar-premium">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="navbar-brand"><i data-lucide="bike"></i> BikeLab</a>
+            <div class="desktop-nav d-flex align-items-center gap-4">
+                <div class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Home</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="index.html">Home 1</a></li>
+                        <li><a class="dropdown-item" href="home-2.html">Home 2</a></li>
+                    </ul>
+                </div>
+                <a href="about.html" class="nav-link active">About</a>
+                <div class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Services</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="services.html">All Services</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="puncture-repair.html">Puncture Repair</a></li>
+                        <li><a class="dropdown-item" href="brake-tuning.html">Brake Tuning</a></li>
+                        <li><a class="dropdown-item" href="gear-adjustment.html">Gear Adjustment</a></li>
+                        <li><a class="dropdown-item" href="chain-service.html">Chain Service</a></li>
+                        <li><a class="dropdown-item" href="wheel-alignment.html">Wheel Alignment</a></li>
+                        <li><a class="dropdown-item" href="full-overhaul.html">Full Overhaul</a></li>
+                    </ul>
+                </div>
+                <a href="repair-details.html" class="nav-link">Repair Details</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <div class="vr bg-dark opacity-25 mx-3" style="width: 1px; min-height: 24px;"></div>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="#" class="nav-link p-0 no-underline theme-rtl-btn theme-toggle-btn"><i data-lucide="moon"></i></a>
+                    <a href="#" class="nav-link p-0 no-underline theme-rtl-btn rtl-toggle-btn"><i data-lucide="arrow-left-right"></i></a>
+                    <a href="login.html" class="btn-login ms-2">Login</a>
+                    <a href="booking.html" class="btn-premium btn-sm" style="padding: 8px 16px;">Book a Repair</a>
+                </div>
+            </div>
+            <button class="mobile-nav-toggle d-lg-none"><i data-lucide="menu"></i></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <button class="mobile-menu-close"><i data-lucide="x"></i></button>
+        <div class="d-flex flex-column gap-3 mt-4">
+            <div class="dropdown w-100 text-center">
+                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Home</a>
+                <ul class="dropdown-menu w-100 text-center border-0 bg-transparent shadow-none" style="position: relative !important; float: none; transform: none !important; padding: 0;">
+                    <li><a class="dropdown-item" href="index.html">Home 1</a></li>
+                    <li><a class="dropdown-item" href="home-2.html">Home 2</a></li>
+                </ul>
+            </div>
+            <a href="about.html" class="nav-link">About</a>
+            <div class="dropdown w-100 text-center">
+                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Services</a>
+                <ul class="dropdown-menu w-100 text-center border-0 bg-transparent shadow-none" style="position: relative !important; float: none; transform: none !important; padding: 0;">
+                    <li><a class="dropdown-item" href="services.html">All Services</a></li>
+                    <li><a class="dropdown-item" href="puncture-repair.html">Puncture Repair</a></li>
+                    <li><a class="dropdown-item" href="brake-tuning.html">Brake Tuning</a></li>
+                    <li><a class="dropdown-item" href="gear-adjustment.html">Gear Adjustment</a></li>
+                    <li><a class="dropdown-item" href="chain-service.html">Chain Service</a></li>
+                    <li><a class="dropdown-item" href="wheel-alignment.html">Wheel Alignment</a></li>
+                    <li><a class="dropdown-item" href="full-overhaul.html">Full Overhaul</a></li>
+                </ul>
+            </div>
+            <a href="repair-details.html" class="nav-link">Repair Details</a>
+            <a href="pricing.html" class="nav-link">Pricing</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            
+            <div class="mt-4 pt-4 border-top border-dark-subtle">
+                <div class="d-flex gap-3 mb-4">
+                    <a href="#" class="nav-link p-0 no-underline theme-rtl-btn theme-toggle-btn"><i data-lucide="moon"></i></a>
+                    <a href="#" class="nav-link p-0 no-underline theme-rtl-btn rtl-toggle-btn"><i data-lucide="arrow-left-right"></i></a>
+                </div>
+                <a href="login.html" class="btn-login w-100 mb-3">Login</a>
+                <a href="booking.html" class="btn-premium w-100 text-center">Book a Repair</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Hero -->
+    <section class="section-padding bg-blueprint text-center" style="padding-top: 150px;">
+        <div class="container fade-up">
+            <h1 class="display-3 text-white fw-bold mb-4">Built Around <span class="text-accent">Better Rides.</span></h1>
+            <p class="lead text-white-50 mx-auto" style="max-width: 600px;">We are a premium bicycle engineering studio dedicated to precision maintenance and unmatched cycling performance.</p>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 fade-up">
+                    <img src="assets/images/The%20BikeLab%20Story.png" alt="Workshop Story" class="img-fluid rounded-4 shadow-lg w-100" style="object-fit: cover; max-height: 450px;">
+                </div>
+                <div class="col-lg-6 fade-up">
+                    <h2 class="mb-4">The BikeLab Story</h2>
+                    <p>Founded by former pro-tour mechanics, BikeLab was born from a simple realization: everyday cyclists deserve the same level of precision tuning as professional athletes.</p>
+                    <p>We didn't just want to open another bike shop. We built an engineering studio. Every torque spec, every drop of oil, and every cable routing is performed with absolute meticulousness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why We Repair Differently (4 cards) -->
+    <section class="section-padding bg-bg">
+        <div class="container">
+            <h2 class="text-center mb-5 fade-up">Why We Repair Differently</h2>
+            <div class="row g-4 text-center">
+                <div class="col-md-6 col-lg-3 fade-up"><div class="premium-card"><img src="assets/images/Analytical%20Approach.png" alt="Analytical Approach"><i data-lucide="microscope" class="text-accent mb-3 mx-auto" size="40"></i><h5>Analytical Approach</h5><p class="small text-muted mb-0">We diagnose the root cause, not just the symptom.</p></div></div>
+                <div class="col-md-6 col-lg-3 fade-up" style="transition-delay:0.1s"><div class="premium-card"><img src="assets/images/Specialized%20Tooling.png" alt="Specialized Tooling"><i data-lucide="wrench" class="text-accent mb-3 mx-auto" size="40"></i><h5>Specialized Tooling</h5><p class="small text-muted mb-0">We use calibrated, workshop-grade equipment only.</p></div></div>
+                <div class="col-md-6 col-lg-3 fade-up" style="transition-delay:0.2s"><div class="premium-card"><img src="assets/images/Continuous%20Training.png" alt="Continuous Training"><i data-lucide="book-open" class="text-accent mb-3 mx-auto" size="40"></i><h5>Continuous Training</h5><p class="small text-muted mb-0">Our mechanics attend factory training annually.</p></div></div>
+                <div class="col-md-6 col-lg-3 fade-up" style="transition-delay:0.3s"><div class="premium-card"><img src="assets/images/Quality%20Control.png" alt="Quality Control"><i data-lucide="shield-check" class="text-accent mb-3 mx-auto" size="40"></i><h5>Quality Control</h5><p class="small text-muted mb-0">Double-checked torque and safety test rides.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Timeline -->
+    <section class="section-padding bg-bg">
+        <div class="container fade-up">
+            <h2 class="text-center mb-5">Workshop Timeline</h2>
+            <div class="d-flex flex-column align-items-center gap-4 position-relative">
+                <div class="position-absolute h-100 border-start border-2 border-accent" style="left: 50%; transform: translateX(-50%); z-index: 0;"></div>
+                
+                <div class="bg-white p-3 rounded-pill shadow-sm z-1 position-relative">Workshop Founded (2018)</div>
+                <div class="bg-white p-3 rounded-pill shadow-sm z-1 position-relative">First 1,000 Repairs (2019)</div>
+                <div class="bg-white p-3 rounded-pill shadow-sm z-1 position-relative">Expanded Workshop (2021)</div>
+                <div class="bg-white p-3 rounded-pill shadow-sm z-1 position-relative">Advanced Equipment (2023)</div>
+                <div class="bg-accent text-white p-3 rounded-pill shadow-sm z-1 position-relative fw-bold">Today</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technicians (4 profile cards) -->
+    <!-- Reusing similar structure from home-2 for consistency, but omitting images for brevity -->
+    <section class="section-padding bg-white">
+        <div class="container fade-up">
+            <h2 class="text-center mb-5">Our Technicians</h2>
+            <div class="row g-4 text-center">
+                <div class="col-md-6 col-lg-3"><div class="premium-card"><div><img src="assets/images/Marcus.png" alt="Marcus" class="rounded-circle mx-auto mb-3 d-block" style="width:80px;height:80px;object-fit:cover;"></div><h5>Marcus</h5><p class="small text-muted">Lead Mechanic</p></div></div>
+                <div class="col-md-6 col-lg-3"><div class="premium-card"><div><img src="assets/images/Elena.png" alt="Elena" class="rounded-circle mx-auto mb-3 d-block" style="width:80px;height:80px;object-fit:cover;"></div><h5>Elena</h5><p class="small text-muted">Suspension Specialist</p></div></div>
+                <div class="col-md-6 col-lg-3"><div class="premium-card"><div><img src="assets/images/Tom.png" alt="Tom" class="rounded-circle mx-auto mb-3 d-block" style="width:80px;height:80px;object-fit:cover;"></div><h5>Tom</h5><p class="small text-muted">Wheel Builder</p></div></div>
+                <div class="col-md-6 col-lg-3"><div class="premium-card"><div><img src="assets/images/Sarah.png" alt="Sarah" class="rounded-circle mx-auto mb-3 d-block" style="width:80px;height:80px;object-fit:cover;"></div><h5>Sarah</h5><p class="small text-muted">E-Bike Technician</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipment (6 cards) -->
+    <section class="section-padding bg-bg">
+        <div class="container fade-up">
+            <h2 class="text-center mb-5">Workshop Equipment</h2>
+            <div class="row g-4 text-center">
+                <div class="col-12 col-md-6 col-lg-4"><div class="premium-card py-4"><h5 class="mb-0">Digital Torque Wrenches</h5></div></div>
+                <div class="col-12 col-md-6 col-lg-4"><div class="premium-card py-4"><h5 class="mb-0">Ultrasonic Cleaners</h5></div></div>
+                <div class="col-12 col-md-6 col-lg-4"><div class="premium-card py-4"><h5 class="mb-0">Dial Indicator Truing</h5></div></div>
+                <div class="col-12 col-md-6 col-lg-4"><div class="premium-card py-4"><h5 class="mb-0">Hydraulic Bleed Systems</h5></div></div>
+                <div class="col-12 col-md-6 col-lg-4"><div class="premium-card py-4"><h5 class="mb-0">Bearing Presses</h5></div></div>
+                <div class="col-12 col-md-6 col-lg-4"><div class="premium-card py-4"><h5 class="mb-0">Diagnostic Scanners</h5></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quality Control Process (4 cards) -->
+    <section class="section-padding bg-white">
+        <div class="container fade-up">
+            <h2 class="text-center mb-5">Quality Control</h2>
+            <div class="row g-4 text-center">
+                <div class="col-md-6 col-lg-3"><div class="p-3 border rounded-3 h-100"><div class="fs-4 fw-bold text-accent mb-2">01</div><h5>Digital Log</h5><p class="small text-muted">Every action recorded.</p></div></div>
+                <div class="col-md-6 col-lg-3"><div class="p-3 border rounded-3 h-100"><div class="fs-4 fw-bold text-accent mb-2">02</div><h5>Torque Check</h5><p class="small text-muted">All bolts verified.</p></div></div>
+                <div class="col-md-6 col-lg-3"><div class="p-3 border rounded-3 h-100"><div class="fs-4 fw-bold text-accent mb-2">03</div><h5>Test Ride</h5><p class="small text-muted">Real-world load test.</p></div></div>
+                <div class="col-md-6 col-lg-3"><div class="p-3 border rounded-3 h-100"><div class="fs-4 fw-bold text-accent mb-2">04</div><h5>Final Sign-off</h5><p class="small text-muted">Manager approval.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-padding mb-5">
+        <div class="container fade-up">
+            <div class="premium-card p-5 bg-primary text-center rounded-4">
+                <h2 class="text-white mb-4">Our Customer Promise</h2>
+                <p class="text-white-50 mb-5 max-w-lg mx-auto">We promise transparent pricing, exceptional communication, and a bicycle that performs flawlessly.</p>
+                <a href="booking.html" class="btn-premium">Experience the Difference</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-md-4 col-lg-3">
+                    <a href="index.html" class="navbar-brand mb-4"><i data-lucide="bike"></i> BikeLab</a>
+                    <p class="small pe-md-4">A premium bicycle engineering studio where cycling performance meets modern digital experience.</p>
+                    <div class="d-flex gap-3 mt-4 justify-content-start align-items-center">
+                        <a href="#" aria-label="Instagram" style="color: var(--color-accent);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" aria-label="Facebook" style="color: var(--color-accent);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" aria-label="X" style="color: var(--color-accent);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 22.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#" aria-label="YouTube" style="color: var(--color-accent);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4 col-lg-3">
+                    <h5 class="mb-4">Services</h5>
+                    <ul class="small">
+                        <li><a href="brake-tuning.html">Brake Tuning</a></li>
+                        <li><a href="gear-adjustment.html">Gear Adjustment</a></li>
+                        <li><a href="full-overhaul.html">Full Overhaul</a></li>
+                        <li><a href="pricing.html">View All Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-4 col-lg-3">
+                    <h5 class="mb-4">Company</h5>
+                    <ul class="small">
+                        <li><a href="about.html">About Workshop</a></li>
+                        <li><a href="repair-details.html">Repair Details</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="booking.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-lg-3">
+                    <h5 class="mb-4">Opening Hours</h5>
+                    <ul class="small">
+                        <li>Mon - Fri: 8:00 AM - 6:00 PM</li>
+                        <li>Saturday: 9:00 AM - 4:00 PM</li>
+                        <li>Sunday: Closed</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center text-md-start d-md-flex justify-content-between align-items-center">
+                <small class="text-muted">&copy; 2026 BikeLab Repair & Maintenance Shop. All rights reserved.</small>
+                <div class="mt-3 mt-md-0 d-flex gap-3 justify-content-center">
+                    <small><a href="#" class="text-muted">Privacy Policy</a></small>
+                    <small><a href="#" class="text-muted">Terms of Service</a></small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>lucide.createIcons();</script>
+    <!-- Scroll to Top Button -->
+    <a href="#" id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+    </a>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bicycle Repair Shop | Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--color-bg-dark);
+        }
+
+        .auth-card {
+            background: var(--color-card);
+            border-radius: 16px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            z-index: 10;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+
+        .bg-wheel {
+            position: absolute;
+            right: -20%;
+            bottom: -20%;
+            opacity: 0.05;
+            animation: slowSpin 30s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes slowSpin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Temporary overrides for form inside auth */
+        .auth-card .form-control-premium {
+            background: var(--color-bg);
+        }
+
+        .auth-actions-desktop,
+        .auth-actions-mobile {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 20;
+        }
+
+        /* Mobile view only (below tablet) */
+        @media (max-width: 575px) {
+            .auth-card {
+                margin: 4rem 1.5rem 1.5rem 1.5rem;
+                width: calc(100% - 3rem);
+                padding: 2rem 1.5rem;
+            }
+            .auth-actions-mobile {
+                position: absolute;
+                top: -3.5rem;
+                right: 0;
+                z-index: 20;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-wrapper">
+        <!-- Subtle animated bicycle wheel background -->
+        <i data-lucide="circle-dashed" class="bg-wheel text-white" size="800"></i>
+
+        <!-- Desktop Theme & RTL Toggle (Top right of page) -->
+        <div class="auth-actions-desktop d-none d-md-flex gap-2">
+            <a href="#" class="nav-link p-2 bg-card border rounded no-underline theme-toggle-btn text-accent" style="border-color: var(--color-border) !important;"><i data-lucide="moon"></i></a>
+            <a href="#" class="nav-link p-2 bg-card border rounded no-underline rtl-toggle-btn text-accent" style="border-color: var(--color-border) !important;"><i data-lucide="arrow-left-right"></i></a>
+        </div>
+        
+        <div class="auth-card fade-up visible">
+            <!-- Mobile Theme & RTL Toggle (Above card container) -->
+            <div class="auth-actions-mobile d-flex d-md-none gap-2">
+                <a href="#" class="nav-link p-2 bg-card border rounded no-underline theme-toggle-btn text-accent" style="border-color: var(--color-border) !important;"><i data-lucide="moon"></i></a>
+                <a href="#" class="nav-link p-2 bg-card border rounded no-underline rtl-toggle-btn text-accent" style="border-color: var(--color-border) !important;"><i data-lucide="arrow-left-right"></i></a>
+            </div>
+
+            <div class="text-center mb-4">
+                <a href="index.html" class="navbar-brand justify-content-center mx-auto mb-3"><i data-lucide="bike"></i> BikeLab</a>
+                <h3 class="fw-bold">Welcome Back</h3>
+                <p class="text-muted small">Enter your details to access your account.</p>
+            </div>
+
+            <form id="login-form" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control-premium" required placeholder="name@example.com">
+                    <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <div class="position-relative">
+                        <input type="password" class="form-control-premium w-100" style="padding-right: 2.5rem;"
+                            required placeholder="••••••••">
+                        <button type="button"
+                            class="btn btn-link position-absolute end-0 top-50 translate-middle-y text-muted p-0 pe-3 text-decoration-none toggle-password"
+                            style="z-index: 10;" tabindex="-1">
+                            <i data-lucide="eye" size="20"></i>
+                        </button>
+                        <div class="invalid-feedback">Please enter your password.</div>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="form-check mb-0">
+                        <input type="checkbox" class="form-check-input" id="rememberMe">
+                        <label class="form-check-label small text-muted" style="font-weight: normal; margin-top: 1px;"
+                            for="rememberMe">Remember me</label>
+                    </div>
+                    <a href="#" class="small text-accent text-decoration-none fw-medium">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-premium w-100 mb-3">Sign In</button>
+                <div class="d-flex align-items-center mb-3">
+                    <div class="border-top flex-grow-1"></div>
+                    <span class="px-3 text-muted small">Or continue with</span>
+                    <div class="border-top flex-grow-1"></div>
+                </div>
+                <div class="d-flex gap-3 mb-2">
+                    <button type="button"
+                        class="btn btn-light w-100 d-flex align-items-center justify-content-center border py-2 fw-medium"
+                        style="border-radius: 8px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="20" height="20" class="me-2">
+                            <path fill="#FFC107"
+                                d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z" />
+                            <path fill="#FF3D00"
+                                d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z" />
+                            <path fill="#4CAF50"
+                                d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z" />
+                            <path fill="#1976D2"
+                                d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z" />
+                        </svg> Google
+                    </button>
+                    <button type="button"
+                        class="btn btn-light w-100 d-flex align-items-center justify-content-center border py-2 fw-medium"
+                        style="border-radius: 8px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" width="20" height="20"
+                            class="me-2 mb-1">
+                            <path
+                                d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
+                        </svg> Apple
+                    </button>
+                </div>
+            </form>
+
+            <p class="text-center small text-muted mt-4 mb-0">
+                Don't have an account? <a href="register.html" class="text-accent fw-bold text-decoration-none">Register
+                    here</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        lucide.createIcons();
+        document.querySelectorAll('.toggle-password').forEach(button => {
+            button.addEventListener('click', function () {
+                const input = this.previousElementSibling;
+                const icon = this.querySelector('i');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.setAttribute('data-lucide', 'eye-off');
+                } else {
+                    input.type = 'password';
+                    icon.setAttribute('data-lucide', 'eye');
+                }
+                lucide.createIcons();
+            });
+        });
+    </script>
+    <!-- Scroll to Top Button -->
+    <a href="#" id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+    </a>
+</body>
+
+</html>

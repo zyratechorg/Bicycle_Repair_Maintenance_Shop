@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bicycle Repair Shop | Coming Soon</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .coming-soon-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center; background-color: var(--color-bg-dark); color: white; position: relative; overflow: hidden; padding: 2rem 0; }
+        
+        /* Workshop Silhouette */
+        .workshop-silhouette { position: absolute; bottom: 0; left: 0; width: 100%; height: 30vh; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 200" preserveAspectRatio="none" fill="%231E293B"><path d="M0,200 L0,100 L50,100 L50,80 L100,80 L100,100 L200,100 L200,50 L300,50 L300,100 L450,100 L450,20 L550,20 L550,100 L700,100 L700,60 L800,60 L800,100 L950,100 L950,80 L1000,80 L1000,200 Z"/></svg>'); background-size: cover; background-position: bottom; opacity: 0.5; z-index: 1; pointer-events: none; }
+        
+        .content-card { background: rgba(30, 41, 59, 0.85); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 3rem; width: 100%; max-width: 600px; z-index: 10; position: relative; }
+        
+        .animated-wheel { animation: spin 4s linear infinite; color: var(--color-accent); margin-bottom: 1.5rem; }
+        
+        .countdown { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; margin-bottom: 2rem; }
+        .count-box { background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem; min-width: 80px; }
+        .count-num { font-size: 2rem; font-weight: bold; font-family: var(--font-heading); color: var(--color-accent); line-height: 1; margin-bottom: 0.25rem; }
+        .count-label { font-size: 0.75rem; text-transform: uppercase; color: var(--color-text-muted); letter-spacing: 1px; }
+        
+        .progress-container { width: 100%; height: 6px; background-color: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; margin-bottom: 2rem; }
+        .progress-bar { width: 75%; height: 100%; background-color: var(--color-accent); border-radius: 3px; position: relative; }
+        .progress-bar::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); animation: progressShine 2s infinite; }
+        @keyframes progressShine { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        
+        .notify-form .form-control { background-color: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white; }
+        .notify-form .form-control::placeholder { color: rgba(255,255,255,0.5); }
+        .notify-form .form-control:focus { background-color: rgba(255,255,255,0.15); border-color: var(--color-accent); box-shadow: none; }
+    </style>
+</head>
+<body>
+    <div class="coming-soon-wrapper text-center px-3">
+        <div class="workshop-silhouette"></div>
+        
+        <div class="content-card fade-up">
+            <i data-lucide="settings" size="64" class="animated-wheel mx-auto"></i>
+            
+            <h1 class="display-5 fw-bold mb-3 text-white">Workshop <span class="text-accent">Upgrading</span></h1>
+            <p class="text-white-50 mb-4">We are currently calibrating our tools and upgrading our digital systems to bring you an unparalleled bicycle maintenance experience.</p>
+            
+            <!-- Progress Indicator -->
+            <div class="text-start mb-1 small text-white-50 d-flex justify-content-between">
+                <span>System Calibration</span>
+                <span class="mono">75%</span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+            
+            <!-- Countdown -->
+            <div class="countdown">
+                <div class="count-box"><div class="count-num">14</div><div class="count-label">Days</div></div>
+                <div class="count-box"><div class="count-num">08</div><div class="count-label">Hours</div></div>
+                <div class="count-box"><div class="count-num">45</div><div class="count-label">Mins</div></div>
+                <div class="count-box"><div class="count-num">12</div><div class="count-label">Secs</div></div>
+            </div>
+            
+            <!-- Notify Form -->
+            <form class="notify-form mt-4">
+                <p class="small text-white-50 mb-3">Get notified when the workshop doors open:</p>
+                <div class="input-group">
+                    <input type="email" class="form-control" placeholder="Enter your email address" required>
+                    <button class="btn btn-premium rounded-end" type="submit" style="padding: 10px 20px;">Notify Me</button>
+                </div>
+            </form>
+            
+            <div class="mt-4 pt-4 border-top border-secondary text-center">
+                <a href="index.html" class="text-white-50 small text-decoration-none">Return to Homepage (Preview)</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>lucide.createIcons();</script>
+    <!-- Scroll to Top Button -->
+    <a href="#" id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+    </a>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bicycle Repair & Maintenance Shop | Book a Repair</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .booking-option input[type="radio"] { display: none; }
+        .booking-option label { cursor: pointer; border: 2px solid var(--color-border); padding: 1.5rem; border-radius: 12px; transition: all 0.3s; width: 100%; display: flex; align-items: center; gap: 1rem; }
+        .booking-option input[type="radio"]:checked + label { border-color: var(--color-accent); background-color: rgba(249,115,22,0.05); }
+        .booking-option input[type="radio"]:checked + label .icon-container { color: var(--color-accent); }
+    </style>
+</head>
+<body>
+    <div id="page-loader"><div class="wheel-spinner"></div></div>
+
+    <!-- Navbar -->
+    <nav class="navbar-premium">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="index.html" class="navbar-brand"><i data-lucide="bike"></i> BikeLab</a>
+            <div class="desktop-nav d-flex align-items-center gap-4">
+                <div class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Home</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="index.html">Home 1</a></li>
+                        <li><a class="dropdown-item" href="home-2.html">Home 2</a></li>
+                    </ul>
+                </div>
+                <a href="about.html" class="nav-link">About</a>
+                <div class="dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Services</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="services.html">All Services</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="puncture-repair.html">Puncture Repair</a></li>
+                        <li><a class="dropdown-item" href="brake-tuning.html">Brake Tuning</a></li>
+                        <li><a class="dropdown-item" href="gear-adjustment.html">Gear Adjustment</a></li>
+                        <li><a class="dropdown-item" href="chain-service.html">Chain Service</a></li>
+                        <li><a class="dropdown-item" href="wheel-alignment.html">Wheel Alignment</a></li>
+                        <li><a class="dropdown-item" href="full-overhaul.html">Full Overhaul</a></li>
+                    </ul>
+                </div>
+                <a href="repair-details.html" class="nav-link">Repair Details</a>
+                <a href="pricing.html" class="nav-link">Pricing</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <div class="vr bg-dark opacity-25 mx-3" style="width: 1px; min-height: 24px;"></div>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="#" class="nav-link p-0 no-underline theme-rtl-btn theme-toggle-btn"><i data-lucide="moon"></i></a>
+                    <a href="#" class="nav-link p-0 no-underline theme-rtl-btn rtl-toggle-btn"><i data-lucide="arrow-left-right"></i></a>
+                    <a href="login.html" class="btn-login ms-2">Login</a>
+                    <a href="booking.html" class="btn-premium btn-sm" style="padding: 8px 16px;">Book a Repair</a>
+                </div>
+            </div>
+            <button class="mobile-nav-toggle d-lg-none"><i data-lucide="menu"></i></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <button class="mobile-menu-close"><i data-lucide="x"></i></button>
+        <div class="d-flex flex-column gap-3 mt-4">
+            <div class="dropdown w-100 text-center">
+                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Home</a>
+                <ul class="dropdown-menu w-100 text-center border-0 bg-transparent shadow-none" style="position: relative !important; float: none; transform: none !important; padding: 0;">
+                    <li><a class="dropdown-item" href="index.html">Home 1</a></li>
+                    <li><a class="dropdown-item" href="home-2.html">Home 2</a></li>
+                </ul>
+            </div>
+            <a href="about.html" class="nav-link">About</a>
+            <div class="dropdown w-100 text-center">
+                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Services</a>
+                <ul class="dropdown-menu w-100 text-center border-0 bg-transparent shadow-none" style="position: relative !important; float: none; transform: none !important; padding: 0;">
+                    <li><a class="dropdown-item" href="services.html">All Services</a></li>
+                    <li><a class="dropdown-item" href="puncture-repair.html">Puncture Repair</a></li>
+                    <li><a class="dropdown-item" href="brake-tuning.html">Brake Tuning</a></li>
+                    <li><a class="dropdown-item" href="gear-adjustment.html">Gear Adjustment</a></li>
+                    <li><a class="dropdown-item" href="chain-service.html">Chain Service</a></li>
+                    <li><a class="dropdown-item" href="wheel-alignment.html">Wheel Alignment</a></li>
+                    <li><a class="dropdown-item" href="full-overhaul.html">Full Overhaul</a></li>
+                </ul>
+            </div>
+            <a href="repair-details.html" class="nav-link">Repair Details</a>
+            <a href="pricing.html" class="nav-link">Pricing</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            
+            <div class="mt-4 pt-4 border-top border-dark-subtle">
+                <div class="d-flex gap-3 mb-4">
+                    <a href="#" class="nav-link p-0 no-underline theme-rtl-btn theme-toggle-btn"><i data-lucide="moon"></i></a>
+                    <a href="#" class="nav-link p-0 no-underline theme-rtl-btn rtl-toggle-btn"><i data-lucide="arrow-left-right"></i></a>
+                </div>
+                <a href="login.html" class="btn-login w-100 mb-3">Login</a>
+                <a href="booking.html" class="btn-premium w-100 text-center">Book a Repair</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="section-padding bg-blueprint text-center text-white" style="padding-top: 150px;">
+        <div class="container fade-up">
+            <h1 class="display-4 fw-bold mb-4">Book Your Repair.<br><span class="text-accent">Get Back on the Road.</span></h1>
+            <p class="lead text-white-50 mx-auto" style="max-width: 600px;">Schedule your drop-off or request a pickup using our secure booking system.</p>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="section-padding bg-bg">
+        <div class="container fade-up">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="premium-card p-4 p-md-5">
+                        <form id="booking-form" class="needs-validation" novalidate>
+                            
+                            <!-- Delivery Method (Exactly 2 large selectable options) -->
+                            <h4 class="mb-4">1. Select Delivery Method</h4>
+                            <div class="row g-4 mb-5">
+                                <div class="col-md-6 booking-option">
+                                    <input type="radio" name="delivery" id="delivery-dropoff" value="dropoff" required checked>
+                                    <label for="delivery-dropoff">
+                                        <div class="icon-container text-muted"><i data-lucide="store" size="32"></i></div>
+                                        <div>
+                                            <h6 class="mb-1 fw-bold">Workshop Drop-Off</h6>
+                                            <p class="small text-muted mb-0">Bring your bike directly to our studio.</p>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="col-md-6 booking-option">
+                                    <input type="radio" name="delivery" id="delivery-pickup" value="pickup" required>
+                                    <label for="delivery-pickup">
+                                        <div class="icon-container text-muted"><i data-lucide="truck" size="32"></i></div>
+                                        <div>
+                                            <h6 class="mb-1 fw-bold">Pickup & Return</h6>
+                                            <p class="small text-muted mb-0">We collect and return to your door.</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <h4 class="mb-4">2. Your Details</h4>
+                            <div class="row g-4 mb-5">
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control-premium" required>
+                                    <div class="invalid-feedback">Please enter your full name.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-control-premium" required>
+                                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control-premium" required>
+                                    <div class="invalid-feedback">Please enter your phone number.</div>
+                                </div>
+                            </div>
+
+                            <h4 class="mb-4">3. Bicycle Details</h4>
+                            <div class="row g-4 mb-5">
+                                <div class="col-md-6">
+                                    <label class="form-label">Bicycle Type</label>
+                                    <select class="form-select form-control-premium" required>
+                                        <option value="">Select type...</option>
+                                        <option value="Road">Road Bike</option>
+                                        <option value="MTB">Mountain Bike</option>
+                                        <option value="Gravel">Gravel Bike</option>
+                                        <option value="Commuter">Commuter / City</option>
+                                        <option value="EBike">E-Bike</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select a bicycle type.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Bicycle Brand / Model</label>
+                                    <input type="text" class="form-control-premium" required placeholder="e.g. Trek Emonda">
+                                </div>
+                            </div>
+
+                            <h4 class="mb-4">4. Service Requirements</h4>
+                            <div class="row g-4 mb-5">
+                                <div class="col-md-12">
+                                    <label class="form-label">Service Required</label>
+                                    <select class="form-select form-control-premium" required>
+                                        <option value="">Select primary service...</option>
+                                        <option value="Puncture">Puncture Repair ($25)</option>
+                                        <option value="Brake">Brake Tune ($45)</option>
+                                        <option value="Basic">Basic Service ($85)</option>
+                                        <option value="Performance">Performance Service ($145)</option>
+                                        <option value="Overhaul">Full Overhaul ($295)</option>
+                                        <option value="Diagnosis">Just needs a diagnosis</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Preferred Date</label>
+                                    <input type="date" class="form-control-premium" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Preferred Time</label>
+                                    <select class="form-select form-control-premium" required>
+                                        <option value="">Select time...</option>
+                                        <option value="Morning">Morning (8am - 12pm)</option>
+                                        <option value="Afternoon">Afternoon (12pm - 4pm)</option>
+                                        <option value="Evening">Evening (4pm - 6pm)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label">Problem Description</label>
+                                    <textarea class="form-control-premium" rows="3" required placeholder="Describe what's wrong with the bike..."></textarea>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="form-label">Additional Notes (Optional)</label>
+                                    <textarea class="form-control-premium" rows="2" placeholder="Any access instructions or special requests?"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="text-center mt-5">
+                                <button type="submit" class="btn-premium btn-lg w-100">Confirm Booking Request</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="bookingSuccessModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content premium-card border-0">
+                <div class="modal-body text-center p-5">
+                    <div class="mx-auto bg-success text-white rounded-circle d-flex align-items-center justify-content-center mb-4" style="width: 80px; height: 80px;">
+                        <i data-lucide="check" size="40"></i>
+                    </div>
+                    <h3 class="mb-3">Appointment Request Received</h3>
+                    <p class="text-muted mb-4">Your booking has been successfully submitted. We will contact you shortly to confirm the exact time.</p>
+                    
+                    <div class="bg-bg p-3 rounded text-start mb-4">
+                        <div class="d-flex justify-content-between mb-2 small"><span class="text-muted">Booking ID:</span> <strong class="mono">#BL-48921</strong></div>
+                        <div class="d-flex justify-content-between mb-2 small"><span class="text-muted">Status:</span> <strong class="text-accent">Pending Confirmation</strong></div>
+                        <div class="d-flex justify-content-between small"><span class="text-muted">Est. Turnaround:</span> <strong>24-48 Hours</strong></div>
+                    </div>
+
+                    <a href="index.html" class="btn-outline-premium w-100">Return to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-premium">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-md-4 col-lg-3">
+                    <a href="index.html" class="navbar-brand mb-4"><i data-lucide="bike"></i> BikeLab</a>
+                    <p class="small pe-md-4">A premium bicycle engineering studio where cycling performance meets modern digital experience.</p>
+                    <div class="d-flex gap-3 mt-4 justify-content-start align-items-center">
+                        <a href="#" aria-label="Instagram" style="color: var(--color-accent);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" aria-label="Facebook" style="color: var(--color-accent);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" aria-label="X" style="color: var(--color-accent);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 22.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </a>
+                        <a href="#" aria-label="YouTube" style="color: var(--color-accent);">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4 col-lg-3">
+                    <h5 class="mb-4">Services</h5>
+                    <ul class="small">
+                        <li><a href="brake-tuning.html">Brake Tuning</a></li>
+                        <li><a href="gear-adjustment.html">Gear Adjustment</a></li>
+                        <li><a href="full-overhaul.html">Full Overhaul</a></li>
+                        <li><a href="pricing.html">View All Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-4 col-lg-3">
+                    <h5 class="mb-4">Company</h5>
+                    <ul class="small">
+                        <li><a href="about.html">About Workshop</a></li>
+                        <li><a href="repair-details.html">Repair Details</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="booking.html">Book Appointment</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-lg-3">
+                    <h5 class="mb-4">Opening Hours</h5>
+                    <ul class="small">
+                        <li>Mon - Fri: 8:00 AM - 6:00 PM</li>
+                        <li>Saturday: 9:00 AM - 4:00 PM</li>
+                        <li>Sunday: Closed</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-top border-secondary mt-5 pt-4 text-center text-md-start d-md-flex justify-content-between align-items-center">
+                <small class="text-muted">&copy; 2026 BikeLab Repair & Maintenance Shop. All rights reserved.</small>
+                <div class="mt-3 mt-md-0 d-flex gap-3 justify-content-center">
+                    <small><a href="#" class="text-muted">Privacy Policy</a></small>
+                    <small><a href="#" class="text-muted">Terms of Service</a></small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>lucide.createIcons();</script>
+    <!-- Scroll to Top Button -->
+    <a href="#" id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+    </a>
+</body>
+</html>

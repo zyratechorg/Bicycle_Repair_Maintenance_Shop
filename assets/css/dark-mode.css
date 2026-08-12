@@ -1,0 +1,61 @@
+/* Dark Mode Variables and Overrides */
+body.dark-mode {
+  --color-primary: #FFFFFF;
+  --color-secondary: #E2E8F0;
+  --color-text: #F8FAFC;
+  --color-text-muted: #94A3B8;
+  --color-bg: #0B1120;
+  --color-card: #1E293B;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.6);
+}
+
+body.dark-mode .navbar-premium {
+  background: var(--color-bg) !important;
+}
+
+body.dark-mode .dropdown-menu {
+  background-color: var(--color-card);
+  border-color: var(--color-border);
+}
+
+body.dark-mode .dropdown-item {
+  color: var(--color-text);
+}
+
+body.dark-mode .dropdown-item:hover,
+body.dark-mode .dropdown-item:focus {
+  background-color: var(--color-bg);
+  color: var(--color-accent);
+}
+
+body.dark-mode .dropdown-divider {
+  border-top-color: var(--color-border);
+}
+
+body.dark-mode .mobile-menu {
+  background: rgba(30, 41, 59, 0.95);
+}
+
+body.dark-mode .form-control-premium {
+  background-color: var(--color-card);
+  color: var(--color-text);
+}
+body.dark-mode .form-control-premium:focus {
+  color: var(--color-text);
+}
+
+body.dark-mode .btn-outline-premium {
+  color: var(--color-text) !important;
+  border-color: var(--color-text);
+}
+body.dark-mode .btn-outline-premium:hover {
+  background-color: var(--color-text);
+  color: var(--color-bg) !important;
+}
+
+body.dark-mode #page-loader {
+  background: var(--color-bg);
+}

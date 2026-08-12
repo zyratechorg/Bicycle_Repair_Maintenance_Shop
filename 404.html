@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bicycle Repair Shop | 404 Route Not Found</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .error-wrapper { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: var(--color-bg); overflow: hidden; position: relative; }
+        
+        .animation-container { position: relative; width: 100%; max-width: 600px; height: 300px; margin-bottom: 2rem; overflow: hidden; }
+        
+        .broken-road { position: absolute; bottom: 50px; left: 0; width: 200%; height: 8px; background: repeating-linear-gradient(90deg, var(--color-secondary) 0, var(--color-secondary) 20px, transparent 20px, transparent 40px); animation: moveRoad 5s linear infinite; }
+        @keyframes moveRoad { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        
+        .bike-icon { position: absolute; bottom: 58px; left: 50%; transform: translateX(-50%); color: var(--color-primary); animation: bounce 0.5s ease-in-out infinite alternate; z-index: 5; }
+        @keyframes bounce { from { bottom: 58px; } to { bottom: 65px; } }
+        
+        .wheel-back, .wheel-front { position: absolute; bottom: 58px; width: 24px; height: 24px; border: 3px solid var(--color-primary); border-radius: 50%; border-top-color: transparent; animation: spin 1s linear infinite; z-index: 6; }
+        .wheel-back { left: calc(50% - 22px); }
+        .wheel-front { left: calc(50% + 22px); }
+        
+        .gps-marker { position: absolute; color: var(--color-accent); top: 20px; animation: floatMarker 3s ease-in-out infinite; opacity: 0; }
+        @keyframes floatMarker { 0% { transform: translateY(0) scale(0.8); opacity: 0; left: 100%; } 20% { opacity: 1; } 50% { transform: translateY(-20px) scale(1); } 80% { opacity: 1; } 100% { transform: translateY(0) scale(0.8); opacity: 0; left: -10%; } }
+        
+        .gps-1 { animation-delay: 0s; top: 30px; }
+        .gps-2 { animation-delay: 1.5s; top: 60px; }
+        .gps-3 { animation-delay: 0.7s; top: 40px; }
+    </style>
+</head>
+<body>
+    <div class="error-wrapper text-center px-3">
+        
+        <div class="animation-container">
+            <!-- GPS Markers floating by -->
+            <i data-lucide="map-pin" class="gps-marker gps-1" size="40"></i>
+            <i data-lucide="map-pin" class="gps-marker gps-2" size="30"></i>
+            <i data-lucide="map-pin" class="gps-marker gps-3" size="50"></i>
+            
+            <!-- Bike -->
+            <i data-lucide="bike" class="bike-icon" size="64"></i>
+            <!-- <div class="wheel-back"></div>
+            <div class="wheel-front"></div> -->
+            
+            <!-- Road -->
+            <div class="broken-road"></div>
+        </div>
+
+        <h1 class="display-4 fw-bold mb-3">Looks Like This Route Doesn't Exist.</h1>
+        <p class="lead text-muted mb-5 max-w-lg mx-auto">We've searched the map, but we can't find the page you're looking for. It might have been moved or deleted.</p>
+        
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="index.html" class="btn-outline-premium"><i data-lucide="arrow-left" size="18" class="me-2"></i> Back Home</a>
+            <a href="booking.html" class="btn-premium">Book a Repair</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>lucide.createIcons();</script>
+    <!-- Scroll to Top Button -->
+    <a href="#" id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+    </a>
+</body>
+</html>

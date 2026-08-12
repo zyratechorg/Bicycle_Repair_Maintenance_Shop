@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bicycle Repair Shop | Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .auth-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; background: var(--color-bg-dark); padding: 2rem 0; }
+        .auth-card { background: var(--color-card); border-radius: 16px; padding: 3rem; width: 100%; max-width: 550px; z-index: 10; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); position: relative; }
+        .bg-wheel { position: absolute; left: -20%; top: -20%; opacity: 0.05; animation: slowSpin 40s linear infinite reverse; pointer-events: none; }
+        @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .auth-card .form-control-premium { background: var(--color-bg); }
+        .strength-meter { height: 4px; background-color: var(--color-border); border-radius: 2px; margin-top: 8px; overflow: hidden; display: flex; }
+        .strength-segment { height: 100%; width: 25%; transition: background-color 0.3s; }
+        .strength-text { font-size: 0.75rem; text-align: right; margin-top: 4px; display: block; color: var(--color-text-muted); }
+
+        .auth-actions-desktop,
+        .auth-actions-mobile {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 20;
+        }
+
+        /* Mobile view only (below tablet) */
+        @media (max-width: 575px) {
+            .auth-card {
+                margin: 4rem 1.5rem 1.5rem 1.5rem;
+                width: calc(100% - 3rem);
+                padding: 2rem 1.5rem;
+            }
+            .auth-actions-mobile {
+                position: absolute;
+                top: -3.5rem;
+                right: 0;
+                z-index: 20;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-wrapper">
+        <i data-lucide="settings" class="bg-wheel text-white" size="800"></i>
+        
+        <!-- Desktop Theme & RTL Toggle (Top right of page) -->
+        <div class="auth-actions-desktop d-none d-md-flex gap-2">
+            <a href="#" class="nav-link p-2 bg-card border rounded no-underline theme-toggle-btn text-accent" style="border-color: var(--color-border) !important;"><i data-lucide="moon"></i></a>
+            <a href="#" class="nav-link p-2 bg-card border rounded no-underline rtl-toggle-btn text-accent" style="border-color: var(--color-border) !important;"><i data-lucide="arrow-left-right"></i></a>
+        </div>
+
+        <div class="auth-card fade-up visible" id="register-card">
+            <!-- Mobile Theme & RTL Toggle (Above card container) -->
+            <div class="auth-actions-mobile d-flex d-md-none gap-2">
+                <a href="#" class="nav-link p-2 bg-card border rounded no-underline theme-toggle-btn text-accent" style="border-color: var(--color-border) !important;"><i data-lucide="moon"></i></a>
+                <a href="#" class="nav-link p-2 bg-card border rounded no-underline rtl-toggle-btn text-accent" style="border-color: var(--color-border) !important;"><i data-lucide="arrow-left-right"></i></a>
+            </div>
+
+            <div class="text-center mb-4">
+                <a href="index.html" class="navbar-brand justify-content-center mx-auto mb-3"><i data-lucide="bike"></i> BikeLab</a>
+                <h3 class="fw-bold">Create Account</h3>
+                <p class="text-muted small">Join for faster bookings and repair tracking.</p>
+            </div>
+            
+            <form id="register-form" class="needs-validation" novalidate>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-12">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control-premium" required placeholder="John Doe">
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control-premium" required placeholder="name@example.com">
+                    </div>
+                    <div class="col-md-12">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control-premium" required placeholder="(555) 000-0000">
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <div class="position-relative">
+                        <input type="password" id="reg-password" class="form-control-premium w-100" style="padding-right: 2.5rem;" required placeholder="Create a password">
+                        <button type="button" class="btn btn-link position-absolute end-0 top-50 translate-middle-y text-muted p-0 pe-3 text-decoration-none toggle-password" style="z-index: 10;" tabindex="-1">
+                            <i data-lucide="eye" size="20"></i>
+                        </button>
+                    </div>
+                    <!-- Password Strength -->
+                    <div class="strength-meter mt-2">
+                        <div class="strength-segment" id="str-1"></div>
+                        <div class="strength-segment" id="str-2"></div>
+                        <div class="strength-segment" id="str-3"></div>
+                        <div class="strength-segment" id="str-4"></div>
+                    </div>
+                    <span class="strength-text" id="str-text">Too short</span>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Confirm Password</label>
+                    <div class="position-relative">
+                        <input type="password" class="form-control-premium w-100" style="padding-right: 2.5rem;" required placeholder="Repeat password">
+                        <button type="button" class="btn btn-link position-absolute end-0 top-50 translate-middle-y text-muted p-0 pe-3 text-decoration-none toggle-password" style="z-index: 10;" tabindex="-1">
+                            <i data-lucide="eye" size="20"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="mb-4 form-check">
+                    <input type="checkbox" class="form-check-input" id="termsCheck" required>
+                    <label class="form-check-label small text-muted" style="font-weight: normal; margin-top: 1px;" for="termsCheck">I agree to the Terms of Service and Privacy Policy</label>
+                </div>
+                <button type="submit" class="btn-premium w-100 mb-3">Create Account</button>
+            </form>
+            
+            <p class="text-center small text-muted mt-4 mb-0">
+                Already have an account? <a href="login.html" class="text-accent fw-bold text-decoration-none">Sign in</a>
+            </p>
+        </div>
+        
+        <!-- Success State -->
+        <div class="auth-card fade-up d-none text-center" id="success-card">
+            <div class="mx-auto bg-success text-white rounded-circle d-flex align-items-center justify-content-center mb-4" style="width: 80px; height: 80px;">
+                <i data-lucide="check" size="40"></i>
+            </div>
+            <h3 class="mb-3">Account Created</h3>
+            <p class="text-muted mb-4">Your account request has been successfully created. Welcome to BikeLab.</p>
+            <a href="login.html" class="btn-premium w-100">Proceed to Login</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        lucide.createIcons();
+        
+        document.querySelectorAll('.toggle-password').forEach(button => {
+            button.addEventListener('click', function() {
+                const input = this.previousElementSibling;
+                const icon = this.querySelector('i');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.setAttribute('data-lucide', 'eye-off');
+                } else {
+                    input.type = 'password';
+                    icon.setAttribute('data-lucide', 'eye');
+                }
+                lucide.createIcons();
+            });
+        });
+        
+        // Password strength logic
+        const passwordInput = document.getElementById('reg-password');
+        const str1 = document.getElementById('str-1');
+        const str2 = document.getElementById('str-2');
+        const str3 = document.getElementById('str-3');
+        const str4 = document.getElementById('str-4');
+        const strText = document.getElementById('str-text');
+        
+        passwordInput.addEventListener('input', function() {
+            const val = this.value;
+            let strength = 0;
+            if(val.length > 5) strength += 1;
+            if(val.length > 8) strength += 1;
+            if(/[A-Z]/.test(val) && /[0-9]/.test(val)) strength += 1;
+            if(/[^A-Za-z0-9]/.test(val)) strength += 1;
+            
+            str1.style.backgroundColor = strength >= 1 ? '#ef4444' : 'transparent';
+            str2.style.backgroundColor = strength >= 2 ? '#f59e0b' : 'transparent';
+            str3.style.backgroundColor = strength >= 3 ? '#22c55e' : 'transparent';
+            str4.style.backgroundColor = strength >= 4 ? '#16a34a' : 'transparent';
+            
+            if(strength === 0) strText.innerText = "Too short";
+            else if(strength === 1) strText.innerText = "Weak";
+            else if(strength === 2) strText.innerText = "Fair";
+            else if(strength === 3) strText.innerText = "Good";
+            else if(strength >= 4) strText.innerText = "Strong";
+        });
+
+        // Form override for success state
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if(this.checkValidity()) {
+                document.getElementById('register-card').classList.add('d-none');
+                const successCard = document.getElementById('success-card');
+                successCard.classList.remove('d-none');
+                successCard.classList.add('visible');
+            }
+            this.classList.add('was-validated');
+        });
+    </script>
+    <!-- Scroll to Top Button -->
+    <a href="#" id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+    </a>
+</body>
+</html>
