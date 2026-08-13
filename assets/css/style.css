@@ -366,6 +366,16 @@ a:hover {
   width: 100%;
 }
 
+.nav-link:hover,
+.nav-link.active,
+.dropdown-item.active {
+  color: var(--color-accent) !important;
+}
+
+.dropdown-item.active {
+  background-color: transparent !important;
+}
+
 .nav-link.no-underline::before {
   display: none;
 }

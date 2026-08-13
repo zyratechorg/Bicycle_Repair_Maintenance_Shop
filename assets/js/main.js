@@ -7,6 +7,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 800); // 800ms minimum loader
   }
 
+  // Set Active Navigation State
+  const currentPath = window.location.pathname;
+  let currentPage = currentPath.split('/').pop();
+  if (currentPage === '') currentPage = 'index.html';
+  
+  const navLinks = document.querySelectorAll('.navbar-premium .nav-link, .navbar-premium .dropdown-item, .mobile-menu .nav-link, .mobile-menu .dropdown-item');
+  navLinks.forEach(link => link.classList.remove('active'));
+  
+  navLinks.forEach(link => {
+    const linkHref = link.getAttribute('href');
+    if (linkHref && linkHref !== '#') {
+      const hrefPage = linkHref.split('/').pop();
+      if (currentPage === hrefPage) {
+        link.classList.add('active');
+        const dropdown = link.closest('.dropdown');
+        if (dropdown) {
+          const toggle = dropdown.querySelector('.dropdown-toggle');
+          if (toggle) toggle.classList.add('active');
+        }
+      }
+    }
+  });
+
   // Navbar Scroll Effect
   const navbar = document.querySelector('.navbar-premium');
   if (navbar) {
