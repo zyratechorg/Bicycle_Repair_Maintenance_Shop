@@ -2,9 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Page Loader
   const loader = document.getElementById('page-loader');
   if (loader) {
-    setTimeout(() => {
-      loader.classList.add('hidden');
-    }, 800); // 800ms minimum loader
+    loader.classList.add('hidden');
   }
 
   // Set Active Navigation State
